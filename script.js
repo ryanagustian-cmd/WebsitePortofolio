@@ -42,3 +42,21 @@ document.addEventListener('keydown', (event) => {
         menuIcon?.focus();
     }
 });
+// reveal
+
+const elementReveal = document.querySelectorAll('.exp-item, .container-icon i');
+const skillIcons = document.querySelectorAll ('.container-icon i');
+skillIcons.forEach((icon, index) =>{
+    icon.style.transitionDelay = `${index * 0.12}s`;
+})
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) =>{
+        if (entry.isIntersecting){
+            entry.target.classList.add('muncul');
+            observer.unobserve(entry.target);
+        }
+    });
+},{
+    threshold: 0.15
+});
+elementReveal.forEach((el) => observer.observe(el));

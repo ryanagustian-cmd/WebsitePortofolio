@@ -92,10 +92,12 @@ li a::before {
     background: linear-gradient(to right, #153432, #0284c7, #14b8a6, #252070);
     background-size: 250% auto;
     background-position: left center;
-    transition: background-position 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transition: background 0.3s;
 }
 .visit-btn:hover {
+    background: linear-gradient(to right, #252070, #0284c7, #14b8a6, #153432);
     background-position: right center;
+    transition: background 0.3s;
     transform: scale(1.03);
 }
 #menu {
@@ -116,8 +118,8 @@ section {
     margin-top: auto;
     padding-top: 1.5rem;
     margin-bottom: 1.5rem;
-    font-size: 1.5rem;
-    color: #14b8a6;
+    font-size: 1.3rem;
+    color: #ffffff;
     text-align: center;
     text-decoration-line: underline;
 }
@@ -134,8 +136,6 @@ section {
     transition: gap 0.4s ease;
 }
 .about img {
-    width: clamp(180px, 22vw, 280px);
-    aspect-ratio: 1/1;
     object-fit: cover;
     flex-shrink: 0;
     border-radius: 50%;
@@ -183,9 +183,10 @@ section {
     text-decoration: none;
     color: white;
 }
-.btn:hover {
-    background-color: black;
-    color: white;
+.btn:hover,
+.btn:active {
+    background-color: rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
     transition: 0.3s ease-in-out;
     cursor: pointer;
 }
@@ -258,6 +259,19 @@ section {
     background: rgba(255, 255, 255, 0.03);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.exp-item.muncul {
+    opacity: 1;
+    transform: translateY(0);
+}
+.exp-item:nth-child(2) {
+    transition-delay:0.15s;
+}
+.exp-item:nth-child(3) {
+    transition-delay: 0.3s;
 }
 .experience img {
     width: 20vw;
@@ -289,8 +303,19 @@ section {
     align-items: center;
     padding: 1rem;
     margin: 1rem;
+    display: inline-block;
     border-radius: 3rem;
     color: white;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.5s ease-out, tranform 0.5s ease-out;
+}
+.container-icon i.muncul {
+    opacity: 1;
+    transform: translateY(0);
+}
+.container-icon i.muncul:hover {
+    transition-delay: 0s;
 }
 @media (max-width: 850px) {
     nav {
@@ -406,8 +431,8 @@ section {
         gap: 1.25rem;
     }
     .about img {
-        width: min(68vw, 260px);
-        height: min(68vw, 260px);
+        width: min(40vw, 260px);
+        height: min(40vw, 260px);
         border-radius: 50%;
     }
     .box {
@@ -483,8 +508,8 @@ section {
         gap: 2rem;
     }
     .about img {
-        width: min(32vw, 220px);
-        height: min(32vw, 220px);
+        width: 38vw ;
+        height:38vw;
     }
     .box h1 {
         font-size: clamp(1.8rem, 6vw, 2.8rem);
@@ -493,7 +518,6 @@ section {
         font-size: 1.1rem;
     }
 }
-
 @media (min-width: 769px) and (max-width: 1024px) {
     nav {
         gap: 1rem;
@@ -532,10 +556,10 @@ section {
         gap: clamp(3rem, 6vw, 6rem);
     }
     .about img {
-        width: min(32vw, 420px);
-        height: min(32vw, 420px);
-        max-width: 420px;
-        max-height: 420px;
+        width: min(32vw, 340px);
+        height: min(32vw, 340px);
+        max-width: 340px;
+        max-height: 340px;
     }
     .box {
         max-width: 560px;
@@ -561,7 +585,7 @@ section {
     }
 }
 
-@media (hover: none) {
+/* @media (hover: none) {
     .logo:hover,
     .btn:hover,
     .visit-btn:hover,
@@ -571,7 +595,7 @@ section {
     li a:hover {
         transform: none;
     }
-}
+} */
 @supports (padding: env(safe-area-inset-top)) {
     nav {
         top: calc(env(safe-area-inset-top) + 0.65rem);
